@@ -1,0 +1,77 @@
+name: update
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - build.py
+      - render.py
+      - .github/workflows/update.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+env:
+  # dnscheck is pinned so a change there cannot silently change the lists here.
+  DNSCHECK_REF: d475e8f490b2b55f89ce4682543aac7aa84b9b92
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dnscheck
+        run: go install "github.com/dogasantos/dnscheck/cmd/dnscheck@${DNSCHECK_REF}"
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Vet the resolvers
+        run: python3 build.py --dnscheck "$(go env GOPATH)/bin/dnscheck" --workers 200
+
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resolvers.txt faster-resolvers.txt measurements.txt resolvers.json history.csv README.md assets
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "lists=$(git diff --cached --name-only | grep -c '^resolvers.txt$' || true)" >> "$GITHUB_OUTPUT"
+          git commit -m "Update DNS data v$(date -u +%Y.%m.%d)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "tag=v$(date -u +%Y.%m.%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Release
+        if: steps.commit.outputs.changed == 'true' && steps.commit.outputs.lists == '1'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.commit.outputs.tag }}
+          name: DNS resolvers ${{ steps.commit.outputs.tag }}
+          body_path: release_notes.md
+          files: |
+            resolvers.txt
+            faster-resolvers.txt
+            measurements.txt
+            resolvers.json

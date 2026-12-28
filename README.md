@@ -9,11 +9,13 @@ or lie.
 [![release](https://img.shields.io/github/v/release/dogasantos/resolvers?label=latest)](https://github.com/dogasantos/resolvers/releases/latest)
 
 <!-- stats:start -->
-**6,979 clean resolvers** · **1,261 fast** ·
-median latency 211 ms · 21,004 candidates vetted
+**2,284 clean resolvers** · **772 fast** ·
+median latency 161 ms · 20,993 candidates vetted
 
-<sub>Last run on 2026-12-27.</sub>
+<sub>Last run on 2026-12-28.</sub>
 <!-- stats:end -->
+
+> The last run fell below the safety floor, so the lists below are from the previous good run.
 
 ![Healthy resolvers found per day](assets/history.svg)
 
@@ -41,13 +43,13 @@ with the files attached.
 
 | Verdict | Resolvers | Share | Meaning |
 |---|---:|---:|---|
-| `clean` | 6,979 | 33.2% | answered at least 80% of probes, never wrongly; published |
-| `unstable` | 804 | 3.8% | answered correctly, but too few probes |
-| `refused` | 4,057 | 19.3% | will not recurse for us (REFUSED, SERVFAIL, ...) |
-| `filtered` | 91 | 0.4% | no address for a name that exists |
-| `poisoned` | 13 | 0.1% | wrong address for a name with a fixed answer |
+| `clean` | 2,284 | 10.9% | answered at least 80% of probes, never wrongly; published |
+| `unstable` | 408 | 1.9% | answered correctly, but too few probes |
+| `refused` | 638 | 3.0% | will not recurse for us (REFUSED, SERVFAIL, ...) |
+| `filtered` | 28 | 0.1% | no address for a name that exists |
+| `poisoned` | 2 | 0.0% | wrong address for a name with a fixed answer |
 | `nxdomain` | 3 | 0.0% | an address for a name that does not exist |
-| `unreachable` | 9,057 | 43.1% | no reply |
+| `unreachable` | 17,630 | 84.0% | no reply |
 
 ## Sources
 
@@ -59,8 +61,8 @@ addresses and deduplicated.
 | massdns | 8,477 |
 | trickest | 12,123 |
 | blacklanternsecurity | 4,608 |
-| public-dns.info | 8,735 |
-| proabiral | 4,382 |
+| public-dns.info | 8,708 |
+| proabiral | 4,475 |
 
 ## How a resolver is judged
 

@@ -9,13 +9,11 @@ or lie.
 [![release](https://img.shields.io/github/v/release/dogasantos/resolvers?label=latest)](https://github.com/dogasantos/resolvers/releases/latest)
 
 <!-- stats:start -->
-**2,469 clean resolvers** · **747 fast** ·
-median latency 163 ms · 20,953 candidates vetted
+**6,666 clean resolvers** · **1,435 fast** ·
+median latency 200 ms · 20,938 candidates vetted
 
-<sub>Last run on 2026-12-31.</sub>
+<sub>Last run on 2027-01-01.</sub>
 <!-- stats:end -->
-
-> The last run fell below the safety floor, so the lists below are from the previous good run.
 
 ![Healthy resolvers found per day](assets/history.svg)
 
@@ -43,13 +41,13 @@ with the files attached.
 
 | Verdict | Resolvers | Share | Meaning |
 |---|---:|---:|---|
-| `clean` | 2,469 | 11.8% | answered at least 80% of probes, never wrongly; published |
-| `unstable` | 305 | 1.5% | answered correctly, but too few probes |
-| `refused` | 610 | 2.9% | will not recurse for us (REFUSED, SERVFAIL, ...) |
-| `filtered` | 31 | 0.1% | no address for a name that exists |
-| `poisoned` | 2 | 0.0% | wrong address for a name with a fixed answer |
-| `nxdomain` | 1 | 0.0% | an address for a name that does not exist |
-| `unreachable` | 17,535 | 83.7% | no reply |
+| `clean` | 6,666 | 31.8% | answered at least 80% of probes, never wrongly; published |
+| `unstable` | 854 | 4.1% | answered correctly, but too few probes |
+| `refused` | 4,083 | 19.5% | will not recurse for us (REFUSED, SERVFAIL, ...) |
+| `filtered` | 92 | 0.4% | no address for a name that exists |
+| `poisoned` | 12 | 0.1% | wrong address for a name with a fixed answer |
+| `nxdomain` | 3 | 0.0% | an address for a name that does not exist |
+| `unreachable` | 9,228 | 44.1% | no reply |
 
 ## Sources
 
@@ -61,8 +59,8 @@ addresses and deduplicated.
 | massdns | 8,477 |
 | trickest | 12,123 |
 | blacklanternsecurity | 4,608 |
-| public-dns.info | 8,623 |
-| proabiral | 4,402 |
+| public-dns.info | 8,595 |
+| proabiral | 4,058 |
 
 ## How a resolver is judged
 
